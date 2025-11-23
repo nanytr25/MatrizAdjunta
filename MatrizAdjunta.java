@@ -67,4 +67,12 @@ public class MatrizAdjunta {
             }
         }
     }
+
+    static void imprimir(int[][] mat) {
+        for (int[] fila : mat) {
+            for (int valor : fila)
+                System.out.print(valor + " ");
+            System.out.println();
+        }
+    }
 }
