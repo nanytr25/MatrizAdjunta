@@ -29,7 +29,7 @@ public class MatrizAdjunta {
         if (n == 1)
             return mat[0][0];
 
-        int[][] temp = new int[n][n];
+        int[][] temp = new int[n - 1][n - 1];
         int signo = 1;
 
         // Expandimos por la primera fila
@@ -52,7 +52,7 @@ public class MatrizAdjunta {
         }
 
         int signo;
-        int[][] temp = new int[n][n];
+        int[][] temp = new int[n - 1][n - 1];
 
         for (int i = 0; i < n; i++) {
             for (int j = 0; j < n; j++) {
