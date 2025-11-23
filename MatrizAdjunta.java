@@ -41,4 +41,30 @@ public class MatrizAdjunta {
 
         return det;
     }
+
+    static void adjunta(int[][] mat, int[][] adj) {
+        int n = mat.length;
+
+        // Caso especial
+        if (n == 1) {
+            adj[0][0] = 1;
+            return;
+        }
+
+        int signo;
+        int[][] temp = new int[n][n];
+
+        for (int i = 0; i < n; i++) {
+            for (int j = 0; j < n; j++) {
+
+                obtenerCofactor(mat, temp, i, j, n);
+
+                // signo = (-1)^(i+j)
+                signo = ((i + j) % 2 == 0) ? 1 : -1;
+
+                // adjunta es la transpuesta de la matriz de cofactores
+                adj[j][i] = signo * determinante(temp, n - 1);
+            }
+        }
+    }
 }
