@@ -21,5 +21,24 @@ public class MatrizAdjunta {
             }
         }
     }
+    // Determinante recursivo
+    static int determinante(int[][] mat, int n) {
+        int det = 0;
 
+        // Caso base
+        if (n == 1)
+            return mat[0][0];
+
+        int[][] temp = new int[n][n];
+        int signo = 1;
+
+        // Expandimos por la primera fila
+        for (int f = 0; f < n; f++) {
+            obtenerCofactor(mat, temp, 0, f, n);
+            det += signo * mat[0][f] * determinante(temp, n - 1);
+            signo = -signo; // alternar signo
+        }
+
+        return det;
+    }
 }
